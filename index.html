@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora ROAS — Laranja Lima Shoes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<h1>Calculadora ROAS — Laranja Lima Shoes</h1>
+
+<div id="sem-bar">
+  <div id="dot"></div>
+  <div>
+    <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
+      <span id="sem-status"></span>
+      <span id="sem-details"></span>
+    </div>
+    <p id="sem-desc"></p>
+  </div>
+</div>
+
+<div class="cards">
+  <div class="card">
+    <p class="cl">ROAS alvo</p>
+    <p class="cv" id="c-alvo">—</p>
+    <p class="cs">p/ lucro desejado</p>
+  </div>
+  <div class="card">
+    <p class="cl">Teto CPA</p>
+    <p class="cv" id="c-midia">—</p>
+    <p class="cs">mídia máxima por pedido</p>
+  </div>
+  <div class="card">
+    <p class="cl">ROAS de empate</p>
+    <p class="cv" id="c-emp">—</p>
+    <p class="cs">piso mínimo</p>
+  </div>
+  <div class="card">
+    <p class="cl">Sobra p/ mídia</p>
+    <p class="cv" id="c-sobra">—</p>
+    <p class="cs">após lucro desejado</p>
+  </div>
+</div>
+
+<div class="inputs-grid">
+  <div>
+    <p class="sec-title">Operação / Pedido</p>
+    <div class="field">
+      <label>Ticket médio do pedido (R$)</label>
+      <input type="number" id="ticket" value="350" min="0" step="1" oninput="calc()">
+    </div>
+    <div class="field">
+      <label>MKP médio</label>
+      <input type="number" id="mkp" value="2.65" min="0.01" step="0.01" oninput="calc()">
+    </div>
+    <div class="field">
+      <label>Custo médio do pedido (R$) <span class="tag">calculado</span></label>
+      <input type="text" id="custo-out" readonly>
+    </div>
+    <div class="field">
+      <label>Margem bruta média (%) <span class="tag">calculada</span></label>
+      <input type="text" id="mb-out" readonly>
+    </div>
+  </div>
+
+  <div>
+    <p class="sec-title">Custos (% do ticket)</p>
+    <div class="field">
+      <label>Impostos</label>
+      <input type="number" id="imp" value="15" min="0" max="100" step="1" oninput="calc()">
+    </div>
+    <div class="field">
+      <label>Taxa / gateway</label>
+      <input type="number" id="gtw" value="5" min="0" max="100" step="1" oninput="calc()">
+    </div>
+    <div class="field">
+      <label>Custos operacionais</label>
+      <input type="number" id="op" value="5" min="0" max="100" step="1" oninput="calc()">
+      <p class="hint">frete · embalagem · trocas · SAC · fixos</p>
+    </div>
+    <div class="field">
+      <label>Lucro líquido desejado (%)</label>
+      <input type="number" id="lucroD" value="15" min="0" max="100" step="1" oninput="calc()">
+    </div>
+  </div>
+</div>
+
+<button id="tog-btn" onclick="togTab()">▾ mostrar detalhamento</button>
+
+<div id="tab-wrap" style="display:none;">
+  <table>
+    <thead>
+      <tr>
+        <th style="text-align:left;">Item</th>
+        <th>R$</th>
+        <th>%</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+</div>
+<div id="legenda">
+  <div class="leg-item">
+    <span class="leg-dot" style="background:#3b82f6;"></span>
+    <div>
+      <span class="leg-label">Muito confortável</span>
+      <span class="leg-desc">ROAS alvo abaixo de 4 — boa folga para mídia</span>
+    </div>
+  </div>
+  <div class="leg-item">
+    <span class="leg-dot" style="background:#22c55e;"></span>
+    <div>
+      <span class="leg-label">Saudável</span>
+      <span class="leg-desc">ROAS alvo entre 4 e 6 — faixa ideal para tráfego pago</span>
+    </div>
+  </div>
+  <div class="leg-item">
+    <span class="leg-dot" style="background:#f59e0b;"></span>
+    <div>
+      <span class="leg-label">Exigente</span>
+      <span class="leg-desc">ROAS alvo entre 6 e 8 — exige campanha eficiente</span>
+    </div>
+  </div>
+  <div class="leg-item">
+    <span class="leg-dot" style="background:#ef4444;"></span>
+    <div>
+      <span class="leg-label">Arriscado</span>
+      <span class="leg-desc">ROAS alvo acima de 8 ou margem insuficiente</span>
+    </div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
